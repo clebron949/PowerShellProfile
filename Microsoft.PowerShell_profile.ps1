@@ -1,4 +1,5 @@
 Import-Module -Name Terminal-Icons
+. "C:\Users\chris\Documents\PowerShell\Modules\DotNet\shortcuts.ps1"
 
 oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\catppuccin_mocha.omp.json" | Invoke-Expression
 
