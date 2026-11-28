@@ -1,14 +1,13 @@
 Import-Module -Name Terminal-Icons
-. "C:\Users\chris\Documents\PowerShell\Modules\DotNet\shortcuts.ps1"
 
-oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\catppuccin_mocha.omp.json" | Invoke-Expression
+oh-my-posh init pwsh --config "catppuccin_mocha" | Invoke-Expression
 
 Set-PSReadLineOption -PredictionSource History
 Set-PSReadLineOption -PredictionViewStyle ListView
 
 New-Alias open ii
-
 set-alias -Name np -value 'C:\Windows\notepad.exe' 
+set-alias -Name lz -value 'lazygit'
 
 Function _repos {
   Set-Location -Path "$HOME\source\repos"
@@ -25,7 +24,7 @@ Function _google {
 }
 set-alias -name google -value _google
 
-set-alias vs "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\devenv.exe"
+set-alias vs "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\devenv.exe"
 
 function _copyPath {
     (Get-Location).Path | Set-Clipboard 
@@ -33,12 +32,12 @@ function _copyPath {
 }
 set-alias cpa _copyPath
 
-# create function to that finds a sln file in the current directory and opens it in Visual Studio
+# create function to find an sln or slnx file in the current directory and open it in Visual Studio
 function _vs {
-  $sln = Get-ChildItem -Filter *.sln
-  if ($sln) {
-    Write-Output "Found solution file: $($sln.Name)"
-    Start-Process -FilePath $sln
+  $solution = Get-ChildItem -File | Where-Object { $_.Extension -in '.sln', '.slnx' } | Select-Object -First 1
+  if ($solution) {
+    Write-Output "Found solution file: $($solution.Name)"
+    Start-Process -FilePath $solution.FullName
   }
   else {
     Write-Output "No solution file found in $(Get-Location)"
